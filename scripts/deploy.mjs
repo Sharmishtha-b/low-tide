@@ -5,7 +5,7 @@ import { today } from "./today.mjs";
 
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, stdio: "inherit" }), read = (args) => execFileSync("git", args).toString().trim();
 const remote = read(["remote", "get-url", "origin"]);
-await today({ hours: 0 });
+await today({ hours: 3 }); // skips the slow part if the readings were fetched in the last 3 hours
 run(process.execPath, ["node_modules/vite/bin/vite.js", "build"]);
 writeFileSync("dist/.nojekyll", ""); rmSync("dist/.git", { recursive: true, force: true });
 run("git", ["init", "-q", "-b", "gh-pages"], "dist"); run("git", ["add", "-A"], "dist");
