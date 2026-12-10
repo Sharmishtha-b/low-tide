@@ -175,11 +175,13 @@ await globe.ready; loadHeatMaps();
 const first = ALL.findIndex((c) => "#" + c.id === location.hash); if (first >= 0) { const p = await prepare(first); year = 2026; enter(p); } else world();
 // Keep it smooth on small graphics chips: trade a little sharpness for speed when frames run long.
 let spent = 0;
-const times = []; let tried = null, rest = 0; // the last drop in resolution, and when to look again
+const times = []; let tried = null, rest = 0, calm = 0, hold = 5000, raised = false; // the last drop in resolution, and when to look again
 const setScale = (v) => { scale = v; const n = LITE ? 0 : v < 0.75 ? 2 : 4; if (target.samples !== n) { target.samples = n; target.dispose(); } resize(); };
 function adapt(ms) { // judge by the typical frame, so one hitch while loading doesn't count
   if (performance.now() < rest) return; spent += ms; times.push(ms); if (times.length < 12 || spent < 1000) return; const typical = times.sort((a, b) => a - b)[times.length >> 1]; spent = times.length = 0;
   if (tried && typical > tried.typical * 0.9) { setScale(tried.scale); tried = null; rest = performance.now() + 30000; return; } // no help: something else is holding the page back, so stay sharp
+  if (typical < 20 && scale < 1) { if (performance.now() - calm > hold) { calm = performance.now(); raised = true; tried = null; setScale(Math.min(1, scale * 1.3)); return; } } else calm = performance.now(); // quick again: take some sharpness back
+  if (raised && typical > 23) { hold = Math.min(hold * 3, 3e5); raised = false; } // that was too much, so wait longer before the next try
   tried = null; if (typical > 23 && scale > 0.5) { tried = { scale, typical }; setScale(Math.max(0.5, scale * Math.max(0.6, Math.sqrt(19 / typical)))); }
 }
 const clock = new THREE.Timer(); let stepT = performance.now();
