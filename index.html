@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Low Tide</title>
+<meta name="description" content="See what has happened to the world’s coasts since 1985, and what lives there. Spin a glass globe, dive into 37 places and move through the years.">
+<meta name="theme-color" content="#8fd3cf">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sharmishtha-b.github.io/low-tide/">
+<meta property="og:title" content="Low Tide">
+<meta property="og:description" content="What has happened to the world’s coasts since 1985, and what lives there. Spin a glass globe and dive in.">
+<meta property="og:image" content="https://sharmishtha-b.github.io/low-tide/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+  <script type="module" crossorigin src="./assets/index-Cjbr0XVM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-jRg8XnZL.css">
+</head>
+<body>
+<canvas id="pool" aria-hidden="true"></canvas>
+<div id="veil"></div>
+
+<header>
+  <button class="place" id="home" type="button"><span id="place">Low Tide</span> <small>Back to the globe</small></button>
+  <div class="tools">
+    <button id="places-open" type="button">Places</button>
+    <button id="today-open" type="button">Today</button>
+    <button id="born-open" type="button">Since you were born</button>
+    <button id="bottles-open" type="button">Bottles</button>
+    <button id="swim" type="button" aria-pressed="false" hidden>Night swim</button>
+    <button id="sound" type="button" aria-pressed="false">Sound off</button>
+    <button id="care-open" type="button">What helps</button>
+    <button id="about-open" type="button">About</button>
+  </div>
+</header>
+
+<div id="hint" role="status" hidden>
+  <p>Graphics acceleration is off in this browser, so you’re seeing a simpler, slower pool. In Chrome or Edge, search your settings for “graphics acceleration”, turn it on, then relaunch.</p>
+  <button type="button" id="hint-close">Got it</button>
+</div>
+
+<section id="opening" aria-labelledby="opening-h">
+  <h2 id="opening-h">Low Tide</h2>
+  <p class="what">What has happened to the world’s coasts since 1985, and what lives there.</p>
+  <p>Spin the globe and dive into any of 37 places. Then move through the years and watch heat, rising seas, pollution and people change them. The changes come from real records.</p>
+  <div><button id="begin" type="button">Start in 1985</button><button id="begin-anywhere" type="button">Surprise me</button></div>
+  <p class="now">On the globe now: red marks water hot enough to kill coral in 2025.</p>
+</section>
+
+<main>
+  <h1 class="sr">Low Tide: 42 years of change on the world’s coasts</h1>
+  <section id="story" aria-live="polite">
+    <p id="big"></p>
+    <p id="age"></p>
+    <p id="line"></p>
+    <p id="sub"></p>
+    <p id="moment"></p>
+    <p id="src"></p>
+    <div id="more"><button id="report-open" type="button">Report card</button><button id="animals-open" type="button">Who lives here</button><button id="flip" type="button" aria-pressed="false">Compare with 1985</button></div>
+    <button id="care-more" type="button">See what helps</button>
+    <p id="how">Spin the globe, then zoom in to dive into a coast.</p>
+    <ul id="coasts" aria-label="Go to a coast"></ul>
+  </section>
+  <section id="time" aria-label="Choose a year">
+    <div id="row"><div id="topics" role="group" aria-label="What to show"></div><button id="live" type="button"></button><button id="play" type="button">Play the years</button></div>
+    <div id="track">
+      <div id="bars" aria-hidden="true"></div>
+      <input id="year" type="range" min="1985" max="2026" step="1" value="1985" aria-label="Year">
+      <div id="ahead" role="group" aria-label="Two futures"><span>Two futures</span><button type="button" value="2050" aria-pressed="false">2050</button><button type="button" value="2100" aria-pressed="false">2100</button></div>
+    </div>
+  </section>
+</main>
+
+<aside id="card" hidden aria-labelledby="card-name">
+  <p id="card-latin"></p>
+  <h2 id="card-name"></h2>
+  <p id="card-fact"></p>
+  <p id="card-origin"></p>
+  <button id="card-close" type="button">Put it back</button>
+</aside>
+
+<div id="split" role="slider" tabindex="0" aria-label="Line between 1985 and the chosen year" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden><p><b></b><span></span></p><p><b></b><span></span></p><i></i></div>
+<button id="hear" type="button" hidden>Hear the difference</button>
+
+<div id="pins" aria-hidden="true"></div>
+
+<dialog id="report" aria-labelledby="report-h"></dialog>
+<dialog id="animals" aria-labelledby="animals-h"></dialog>
+<dialog id="today" aria-labelledby="today-h"></dialog>
+<dialog id="born" aria-labelledby="born-h"></dialog>
+<dialog id="places" aria-labelledby="places-h"></dialog>
+<dialog id="care" aria-labelledby="care-h"></dialog>
+<dialog id="note" aria-labelledby="note-h"></dialog>
+
+<dialog id="about" aria-labelledby="about-h">
+  <h2 id="about-h">About Low Tide</h2>
+  <p>Low Tide shows what has happened to the world’s coasts since 1985, and what lives there. It looks at five kinds of harm: heat, rising seas, lost shoreline, pollution and crowding. Ten coasts have the fullest records. The other 27 are there to explore, with whatever records exist.</p>
+  <p>It’s meant for anyone curious about the sea. It isn’t a scientific tool, and the rest of this page says where each number comes from and what it can’t tell you.</p>
+  <p><b>Coral heat.</b> This is heat stress: how far, and for how long, the water was hotter than its usual warmest month. At 4, corals usually start to bleach. At 8, <a href="https://ospo.noaa.gov/Products/ocean/coral_bleaching.html" target="_blank" rel="noopener">widespread bleaching and deaths are likely</a>. The colours and the bars are our sums from <a href="https://coralreefwatch.noaa.gov/product/vs/description.php" target="_blank" rel="noopener">NOAA Coral Reef Watch</a> satellite maps. “Too hot for coral” means 8 or more, and it counts all mapped sea, not only places with reefs.</p>
+  <p><b>Warming.</b> Yearly air temperature, compared with the average for 1985 to 1994. The world figure is from <a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noopener">NASA’s GISTEMP</a>. Each coast’s is from <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER</a>, a model built from weather observations, for one point on the map. It can miss local detail.</p>
+  <p><b>Sea level.</b> Yearly averages since 1993, when the satellites started, from <a href="https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/" target="_blank" rel="noopener">NOAA</a>. Each figure is for a whole sea, not one beach, and it leaves out land that is sinking. So the rise people see on shore can be bigger. Lakes, and seas NOAA has no region for, don’t have this button.</p>
+  <p><b>Local counts.</b> Some places have a record of their own: residents in Venice, tigers in the Sundarbans, the size of the Aral Sea. Bars appear only in years when somebody counted. The source is on each card.</p>
+  <p><b>Plastic.</b> Yearly worldwide totals from <a href="https://doi.org/10.1371/journal.pone.0281596" target="_blank" rel="noopener">a 2023 study</a> of 11,777 samples. They are estimates with wide ranges, and they stop in 2019. The specks are spread evenly, so they show how much there is, not where.</p>
+  <p><b>Shoreline.</b> Land lost and gained from 1984 to 2015, from <a href="https://doi.org/10.1038/s41598-018-30904-w" target="_blank" rel="noopener">a European Commission study</a> of satellite images. It gives one total for the whole period. It counts every cause, including sinking ground, ports and fish farms, not only waves. In a pool, the beach moves by the average change along that coast, at the same scale everywhere. It shows 1984’s shore in 1985 and 2015’s after that, because there are no yearly figures.</p>
+  <p><b>People.</b> Everyone living within 100 km, every five years, from the European Commission’s <a href="https://data.jrc.ec.europa.eu/dataset/2ff68a52-5b5b-4a22-8f40-c41da8332cfe" target="_blank" rel="noopener">population maps</a>. 2025 is a projection. In a pool, each light on the shore is 100,000 people. Their places are random.</p>
+  <p><b>Algae.</b> Reports sent to UNESCO’s <a href="https://doi.org/10.25607/0wdrmq" target="_blank" rel="noopener">harmful algae database</a>. Some countries report far more than others, and <a href="https://www.nature.com/articles/s43247-021-00178-8" target="_blank" rel="noopener">more checking explains much of the rise</a>. In a pool, greener water means more reports that year. It isn’t a measurement of the water. We found no yearly worldwide record of factory or chemical waste.</p>
+  <p><b>The look of a bad year.</b> When corals turn white or die, the water here loses colour and light, and fewer fish swim by. Uncollected litter does the same. That’s our way of showing trouble. It isn’t a measurement or a fish count.</p>
+  <p><b>Comparing.</b> Left of the line is 1985, the first year of these records. It wasn’t a clean start: the sea had already been warming and filling with plastic before that. A few coasts, such as the Galápagos, were in worse shape then than now.</p>
+  <p><b>Two futures.</b> 2050 and 2100 are projections, not records. “If we act” is the lowest pathway in the IPCC’s sixth report (SSP1-1.9). “If we carry on” is a middle one (SSP2-4.5). It reaches about 2.7°C by the end of the century, which is <a href="https://climateactiontracker.org/publications/warming-projections-global-update-2026/" target="_blank" rel="noopener">where today’s policies are heading</a>. The <a href="https://en.wikipedia.org/wiki/Shared_Socioeconomic_Pathways" target="_blank" rel="noopener">warming figures</a> are averages for 2041 to 2060 and for 2081 to 2100.</p>
+  <p>Sea level comes from <a href="https://sealevel.nasa.gov/ipcc-ar6-sea-level-projection-tool" target="_blank" rel="noopener">NASA’s projection tool</a>, at the nearest tide station, and it includes land that sinks or rises. These are middle estimates with wide ranges: for Malé in 2100, if we carry on, the likely range is 45 to 87 cm. Where no station is close enough, you see <a href="https://www.hko.gov.hk/en/climate_change/proj_global_sea_level.htm" target="_blank" rel="noopener">the world average</a>. Places with no good figure, such as lakes and Ilulissat, don’t have this button.</p>
+  <p>The coral is a world figure, used the same way on every reef. At 1.5°C, reefs are expected to <a href="https://en.wikipedia.org/wiki/Special_Report_on_Global_Warming_of_1.5_%C2%B0C" target="_blank" rel="noopener">shrink by 70% to 90%</a>, so 1 coral in 5 lives here. At 2°C it’s more than 99%, so none do. Which ones live is our choice, and some real reefs will do better or worse. Litter stays as it is now, because we found no projection for each coast. The beach is stretched so you can see it move.</p>
+  <p><b>The other places.</b> Ten coasts have the fullest records. The other 27 show whatever exists: often warming, sea level and heat, sometimes very little. Their coral heat is NOAA’s yearly map of the sea within 100 km. The corals there turn white by that heat alone, because we didn’t look for surveys of each one.</p>
+  <p><b>The moving animals, ice, kelp and weather</b> are made in code, not scanned. Sizes are squeezed so that a whale fits in a pool. Not every animal would be there in every season.</p>
+  <p><b>Key years.</b> The dots on the timeline. The dates for global bleaching come from <a href="https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025" target="_blank" rel="noopener">NOAA</a>. The sources for each coast are on its report card, apart from Manila’s 1988 red tide, which comes from <a href="https://digitalarchive.worldfishcenter.org/bitstream/handle/20.500.12348/3285/Pub%20CP6%2021.pdf" target="_blank" rel="noopener">a 1989 conference</a> on toxic algae.</p>
+  <p><b>Today.</b> Heat stress and “warmer than usual” come from NOAA’s <a href="https://coastwatch.noaa.gov/erddap/griddap/noaacrwdhwDaily.html" target="_blank" rel="noopener">daily satellite maps</a>, for one small patch of sea near each coast. They run a few days behind, and they can differ from the bars, which cover a wider area. The water temperature and tides are forecasts from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, loaded when you open the page. Headlines come from <a href="https://news.mongabay.com" target="_blank" rel="noopener">Mongabay</a> and The Guardian.</p>
+  <p><b>Sound.</b> Each year is a note, higher for a worse one. The crackle is made in code, and it fades as corals turn white or die. When the line is down a reef, each side crackles from its own side, so it sounds best on headphones. Real reefs do crackle, mostly from snapping shrimp, and <a href="https://www.aims.gov.au/information-centre/news-and-stories/reef-fish-lose-sound-hook" target="_blank" rel="noopener">the sound of damaged reefs drew in 40% fewer fish</a> in one study.</p>
+  <p><b>Your birth year and your bottles</b> are kept in this browser only.</p>
+  <p><b>What this can’t tell you:</b> the coral colours show heat stress, not a count of how much coral survived. The pools are artworks, not maps of real spots.</p>
+  <p><b>Maldives.</b> White corals follow the yearly heat. The reef starts to die in 1999, after surveys found that the 1998 bleaching had cut live coral from about 40% to under 2%. It is back by 2014, and that pace is our guess.</p>
+  <p><b>Venice.</b> No corals here. The counts are for the old city only, not the mainland.</p>
+  <p><b>Mumbai.</b> The litter is made in code. How much you see follows the worldwide plastic totals, because we found no yearly count for the city.</p>
+  <p><b>Florida Keys.</b> From 2024 on, elkhorn and staghorn appear dead because scientists found the 2023 heatwave left both <a href="https://dornsife.usc.edu/news/stories/two-iconic-coral-species-are-now-functionally-extinct-off-florida-study-finds/" target="_blank" rel="noopener">functionally extinct in Florida</a>.</p>
+  <p><b>Gulf of Aqaba.</b> This pool follows surveys, not heat alone. <a href="https://news.mongabay.com/2025/04/even-the-gulf-of-aqabas-supercorals-bleached-during-2024-heat-wave/" target="_blank" rel="noopener">Scientists reported</a> its first recorded bleaching in 2024, with perhaps 5% of corals off Eilat affected and most recovering. So 1 of the 19 corals here turns white. We found no survey of how they handled the heat of 2025 or 2026, so those years only show the recovery. Pollution there is a growing threat.</p>
+  <p><b>Manila Bay.</b> The bars cover NOAA’s whole northern Philippines area. The plastic figure is for the Pasig River: about <a href="https://climate.gov.ph/news/508" target="_blank" rel="noopener">63,000 tonnes a year</a>, or 2 kilos a second. It comes from a 2021 computer model, and <a href="https://ourworldindata.org/ocean-plastics" target="_blank" rel="noopener">such estimates vary a lot</a>. The litter is made in code. How much you see follows the worldwide plastic totals, not a yearly count from the bay, because we found none.</p>
+  <p><b>Great Barrier Reef.</b> The bars cover NOAA’s whole northern area. White corals follow that heat. Deaths follow <a href="https://phys.org/news/2025-08-great-barrier-reef-volatile-sharp.html" target="_blank" rel="noopener">surveys from Cooktown to Proserpine</a>, which include Cairns: coral cover fell from 33.2% to 28.6% after 2024’s bleaching, cyclones and starfish, so 3 of the 22 corals here die. It was <a href="https://phys.org/news/2026-08-monsoon-cooling-great-barrier-reef.html" target="_blank" rel="noopener">31.6% in 2026</a>, so 2 come back, though that rise is within the margin of error. Earlier ups and downs in coral cover aren’t shown.</p>
+  <p><b>Galápagos.</b> The bars cover the whole island group. The record starts just after the 1982–83 El Niño <a href="https://news.mongabay.com/2018/01/corals-thrive-on-remotest-islands-in-the-galapagos/" target="_blank" rel="noopener">killed over 90%</a> of the shallow coral, so 8 of the 9 cauliflower corals here start dead. Coral at Darwin island was rising again by about 2000, and in 2017 the same article found some spots off Darwin and Wolf over 80% live coral. So here it comes back between those years. That is the best case: further east it was only 1 to 3%. We found no yearly counts, so the steady pace is our guess. White corals follow the heat. We found no reports yet of how corals have coped with 2026. Sun coral has no algae to lose, so it keeps its colour.</p>
+  <p><b>Louisiana.</b> NOAA has no reef station here, so the heat is our own sum from its yearly maps of the sea within 100 km. They cover 1986 to 2025. The scale is made for corals, and this pool has none. White shells are empty oysters. Their share follows the state’s <a href="https://www.wlf.louisiana.gov/assets/Resources/Publications/Stock_Assesments/Oyster/2024-Oyster-Stock-Assessment.pdf" target="_blank" rel="noopener">stock reports</a> for its public beds: 3 million barrels or more up to 2005, 250,000 in 2019 and 1.04 million in 2025. We read those figures as quoted in search results, because the state’s site wouldn’t open for us. Some reports disagree, the way of counting may have changed, and the years between counts are filled in evenly. <a href="https://blog.response.restoration.noaa.gov/node/187" target="_blank" rel="noopener">NOAA</a> counts 4 to 8.3 billion oysters lost to the 2010 spill. <a href="https://repository.library.noaa.gov/view/noaa/50772" target="_blank" rel="noopener">Many died from river water</a> that the state released to hold the oil back, not from the oil itself. The oil and the marsh grass are made in code. The oil shows that it happened, not how much reached any one place.</p>
+  <p><b>Sundarbans.</b> The heat is our own sum here too, from the same yearly maps. We found no free 3D scan of a mangrove, so its roots are grown in code. Only their bark is real: it comes from <a href="https://polyhaven.com/a/root_cluster_01" target="_blank" rel="noopener">a scan of an ordinary tree’s root</a> (Poly Haven, CC0). Pale roots are trees hit by Cyclone Sidr. <a href="https://www.mdpi.com/2072-4292/11/23/2833" target="_blank" rel="noopener">A 2019 satellite study</a> found it affected 11% of the forest in 2007, and 47.6% of that hadn’t recovered by mid-2018. So 2 of the 13 roots turn pale, and one recovers in 2018. Earlier estimates of the damage were higher, from about 22% to 45%. The mudbank, the treetops and the 2014 oil are made in code, and the spill really happened in December.</p>
+  <p>The corals, the star, the lobster, the oysters, the crab and the clam shell are real. They are 3D scans of specimens in the <a href="https://3d.si.edu/corals" target="_blank" rel="noopener">Smithsonian National Museum of Natural History</a> (USNM 3968, 15478, 1137708, 346, 344, 49, 21139, 91274, 229 and E15868, plus the Galápagos and Louisiana species and a clam shell, whose exact records we couldn’t confirm, apart from the false teeth, USNM 153104, CC0). The crab’s scan has no colour, so we painted it. Some were collected far from the coast they stand in for here; each card says where. The globe’s map is from Natural Earth.</p>
+  <p id="updated"></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+</body>
+</html>
