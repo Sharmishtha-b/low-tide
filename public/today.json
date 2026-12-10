@@ -1,0 +1,99 @@
+{
+ "made": "2026-12-10T17:19:13.258Z",
+ "coasts": {
+  "aqaba": {
+   "date": "2026-12-04",
+   "dhw": 0.2,
+   "warmer": 0.8
+  },
+  "manila": {
+   "date": "2026-12-04",
+   "dhw": 2.5,
+   "warmer": 0.5
+  },
+  "cairns": {
+   "date": "2026-12-04",
+   "dhw": 0,
+   "warmer": 1
+  },
+  "galapagos": {
+   "date": "2026-12-04",
+   "dhw": 21.5,
+   "warmer": 6.2
+  },
+  "louisiana": {
+   "date": "2026-12-04",
+   "dhw": 0.7,
+   "warmer": 1.7
+  },
+  "sundarbans": {
+   "date": "2026-12-04",
+   "dhw": 8.6,
+   "warmer": 0
+  },
+  "florida": {
+   "date": "2026-12-04",
+   "dhw": 2.2,
+   "warmer": 2.5
+  },
+  "venice": {
+   "date": "2026-12-04",
+   "dhw": 0,
+   "warmer": 0.9
+  },
+  "maldives": {
+   "date": "2026-12-04",
+   "dhw": 0,
+   "warmer": 1.4
+  },
+  "mumbai": {
+   "date": "2026-12-04",
+   "dhw": 0.7,
+   "warmer": 1.3
+  }
+ },
+ "news": [
+  {
+   "who": "Mongabay",
+   "title": "Hawaiian coral reefs got big payouts this storm season as insurance gains momentum",
+   "url": "https://news.mongabay.com/2026/12/hawaiian-coral-reefs-got-big-payouts-this-storm-season-as-insurance-gains-momentum/",
+   "date": "2026-12-09"
+  },
+  {
+   "who": "Mongabay",
+   "title": "Lost: Seabird chicks that ingest plastic less likely to return to colony to breed",
+   "url": "https://news.mongabay.com/2026/12/lost-seabird-chicks-that-ingest-plastic-less-likely-to-return-to-colony-to-breed/",
+   "date": "2026-12-04"
+  },
+  {
+   "who": "Mongabay",
+   "title": "Peak El Niño is coming. Is Australia doing enough to protect the Great Barrier Reef?",
+   "url": "https://news.mongabay.com/podcast/2026/12/peak-el-nino-is-coming-is-australia-doing-enough-to-protect-the-great-barrier-reef/",
+   "date": "2026-12-01"
+  },
+  {
+   "who": "Mongabay",
+   "title": "In coastal Cameroon, women depend on smoked fish, mangroves and conservation",
+   "url": "https://news.mongabay.com/2026/12/in-coastal-cameroon-women-depend-on-smoked-fish-mangroves-and-conservation/",
+   "date": "2026-12-01"
+  },
+  {
+   "who": "Mongabay",
+   "title": "China’s mangroves have bounced back. Birds have returned too",
+   "url": "https://news.mongabay.com/short-article/2026/11/chinas-mangroves-have-bounced-back-birds-have-returned-too/",
+   "date": "2026-11-23"
+  },
+  {
+   "who": "Mongabay",
+   "title": "Catching more plastic than fish in Sierra Leone’s coastal Mahera",
+   "url": "https://news.mongabay.com/2026/11/catching-more-plastic-than-fish-in-sierra-leones-coastal-mahera/",
+   "date": "2026-11-19"
+  },
+  {
+   "who": "Mongabay",
+   "title": "US renews push to open Pacific marine protected area to fishing",
+   "url": "https://news.mongabay.com/short-article/2026/11/us-renews-push-to-open-pacific-marine-protected-area-to-fishing/",
+   "date": "2026-11-12"
+  }
+ ]
+}

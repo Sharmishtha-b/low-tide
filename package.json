@@ -1,0 +1,33 @@
+{
+  "name": "low-tide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A tidepool for every coast: pretty until you look closely.",
+  "scripts": {
+    "dev": "vite --port 5180",
+    "build": "vite build",
+    "preview": "vite preview --port 5180",
+    "data": "node scripts/build-data.mjs",
+    "models": "node scripts/build-models.mjs",
+    "fans": "node scripts/build-fans.mjs",
+    "map": "node scripts/build-map.mjs",
+    "photos": "node scripts/get-photos.mjs",
+    "today": "node scripts/today.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "draco3dgltf": "^1.5.9",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.2"
+  }
+}
